@@ -5,7 +5,6 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CardComponent } from '../../components/card/card.component';
 import { SkeletonCardComponent } from '../../components/skeleton-card/skeleton-card.component';
-import { delay } from 'rxjs';
 
 @Component({
     selector: 'app-location-detail',
@@ -33,19 +32,16 @@ export class LocationDetailComponent implements OnInit {
 
     loadLocationById(id: number): void {
         this.isLoading = true;
-        this.locationService
-            .getLocationById(id)
-            .pipe(delay(300))
-            .subscribe({
-                next: (response: Location): void => {
-                    this.location = response;
-                    this.isLoading = false;
+        this.locationService.getLocationById(id).subscribe({
+            next: (response: Location): void => {
+                this.location = response;
+                this.isLoading = false;
 
-                    if (this.location.residents.length > 0) {
-                        this.loadCharacters(this.location.residents);
-                    }
-                },
-            });
+                if (this.location.residents.length > 0) {
+                    this.loadCharacters(this.location.residents);
+                }
+            },
+        });
     }
 
     loadCharacters(characterUrl: string[]): void {

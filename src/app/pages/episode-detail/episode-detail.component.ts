@@ -7,7 +7,6 @@ import { CardComponent } from '../../components/card/card.component';
 import { Character, CharacterService } from '../../service/character/character.service';
 import { Episode, EpisodeService } from '../../service/episode/episode.service';
 import { SkeletonCardComponent } from '../../components/skeleton-card/skeleton-card.component';
-import { delay } from 'rxjs';
 
 @Component({
     selector: 'app-episode-detail',
@@ -36,22 +35,19 @@ export class EpisodeDetailComponent implements OnInit {
 
     loadEpisodeById(id: number): void {
         this.isLoading = true;
-        this.episodeService
-            .getEpisodeById(id)
-            .pipe(delay(300))
-            .subscribe({
-                next: (response: Episode): void => {
-                    this.episode = response;
-                    this.isLoading = false;
+        this.episodeService.getEpisodeById(id).subscribe({
+            next: (response: Episode): void => {
+                this.episode = response;
+                this.isLoading = false;
 
-                    if (this.episode.characters.length > 0) {
-                        this.loadCharacters(this.episode.characters);
-                    }
-                },
-                error: (err: any): void => {
-                    this.errorMessage = err;
-                },
-            });
+                if (this.episode.characters.length > 0) {
+                    this.loadCharacters(this.episode.characters);
+                }
+            },
+            error: (err: any): void => {
+                this.errorMessage = err;
+            },
+        });
     }
 
     loadCharacters(characterUrl: string[]): void {

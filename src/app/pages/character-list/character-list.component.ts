@@ -10,7 +10,6 @@ import { SearchComponent } from '../../components/search/search.component';
 import { Character, CharacterService } from '../../service/character/character.service';
 import { ApiResponse } from '../../service/episode/episode.service';
 import { SkeletonCardComponent } from '../../components/skeleton-card/skeleton-card.component';
-import { delay } from 'rxjs';
 
 @Component({
     selector: 'app-character-list',
@@ -67,7 +66,6 @@ export class CharacterListComponent implements OnInit {
                 undefined,
                 this.gender
             )
-            .pipe(delay(300))
             .subscribe({
                 next: (response: ApiResponse<Character>): void => {
                     this.characters = response.results;
